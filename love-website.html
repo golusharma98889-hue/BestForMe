@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .flower:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .flower:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 3s; }
+        .flower:nth-child(5) { top: 50%; left: 5%; animation-delay: 1.5s; }
+        .flower:nth-child(6) { top: 60%; right: 8%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            animation: slideIn 0.6s ease-out;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .teddy {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .question {
+            font-size: 22px;
+            color: #d63384;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ddd 0%, #bbb 100%);
+            color: #666;
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .final-page {
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .final-page h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .question-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            object-fit: cover;
+            animation: pulse 2s ease-in-out infinite;
+            display: block;
+            border: 2px solid #ff69b4;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .love-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            border-radius: 20px;
+            margin: 30px auto;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+            object-fit: cover;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4); }
+            50% { box-shadow: 0 15px 60px rgba(255, 20, 147, 0.6); }
+        }
+
+        .love-message {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .love-message p {
+            font-size: 20px;
+            color: #d63384;
+            line-height: 1.8;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .hearts {
+            font-size: 30px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .question-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            button {
+                padding: 12px 35px;
+                font-size: 18px;
+            }
+
+            .teddy {
+                font-size: 60px;
+            }
+
+            .flower {
+                font-size: 30px;
+            }
+
+            .question-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .love-image {
+                height: 300px;
+            }
+
+            .love-message p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌹</div>
+    <div class="flower">🌷</div>
+    <div class="flower">🌼</div>
+    <div class="flower">💐</div>
+
+    <!-- Background music starts immediately -->
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="music/Main Agar Kahoon Om Shanti Om 320 Kbps.mp3" type="audio/mpeg">
+        <source src="music/background.wav" type="audio/wav">
+    </audio>
+
+    <div class="container">
+        <div id="question1" class="question-card">
+            <div class="teddy">🧸</div>
+            <img src="./images/IMG_0188.png" alt="Love Question 1" class="question-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_0188.png');">
+            <h1>Question 1 of 5</h1>
+            <p class="question">Do you love me? 🥺</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="nextQuestion(2)">Yes! 😍</button>
+                <button class="no-btn" id="no1" onmouseover="moveButton(this)" onclick="moveButton(this)">No</button>
+            </div>
+        </div>
+
+        <div id="question2" class="question-card hidden">
+            <div class="teddy">🧸</div>
+            <img src="./images/IMG_0220.png" alt="Love Question 2" class="question-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_0220.png');">
+            <h1>Question 2 of 5</h1>
+            <p class="question">Will you be mine forever? 🥰</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="nextQuestion(3)">Yes! 😘</button>
+                <button class="no-btn" id="no2" onmouseover="moveButton(this)" onclick="moveButton(this)">No</button>
+            </div>
+        </div>
+
+        <div id="question3" class="question-card hidden">
+            <div class="teddy">🧸</div>
+            <img src="./images/IMG_0222.png" alt="Love Question 3" class="question-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_0222.png');">
+            <h1>Question 3 of 5</h1>
+            <p class="question">Do I make you happy? 😊</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="nextQuestion(4)">Yes! 🤗</button>
+                <button class="no-btn" id="no3" onmouseover="moveButton(this)" onclick="moveButton(this)">No</button>
+            </div>
+        </div>
+
+        <div id="question4" class="question-card hidden">
+            <div class="teddy">🧸</div>
+            <img src="./images/IMG_0861.PNG" alt="Love Question 4" class="question-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_0861.PNG');">
+            <h1>Question 4 of 5</h1>
+            <p class="question">Can I be your teddy bear? 🧸🥺</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="nextQuestion(5)">Yes! 😊</button>
+                <button class="no-btn" id="no4" onmouseover="moveButton(this)" onclick="moveButton(this)">No</button>
+            </div>
+        </div>
+
+        <div id="question5" class="question-card hidden">
+            <div class="teddy">🧸</div>
+            <img src="./images/IMG_1069.png" alt="Love Question 5" class="question-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_1069.png');">
+            <h1>Question 5 of 5</h1>
+            <p class="question">Will you accept my love? 🥹</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="showFinalPage()">Yes! 😍</button>
+                <button class="no-btn" id="no5" onmouseover="moveButton(this)" onclick="moveButton(this)">No</button>
+            </div>
+        </div>
+
+        <div id="finalPage" class="question-card hidden final-page">
+            <h1>I Love You So Much! 🥰</h1>
+            <div class="hearts">😍 🥰 😘 🤗 😊</div>
+            
+            <img src="./images/IMG_1071.png" alt="Love" class="love-image" onerror="this.style.display='none'; console.log('Image failed to load: IMG_1071.png');">
+            
+            <div class="love-message">
+                <p>🌹 Baby i know i will do some mistakes 🌹</p>
+                <p>🥺 But i really want spend time with you 🥺</p>
+                <p>🧸 You make my heart smile 🧸</p>
+                <p>😍 I'm so lucky to have you 😍</p>
+                <p>🌸 So please think about me 🌸</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chatBox" style="position: fixed; bottom: 20px; right: 20px; width: 300px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5); display: none; flex-direction: column; height: 400px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 15px 15px 0 0; font-weight: bold;">Chat 💬</div>
+        <div id="messages" style="flex: 1; overflow-y: auto; padding: 10px;"></div>
+        <div style="display: flex; padding: 10px; border-top: 1px solid #eee;">
+            <input id="messageInput" type="text" placeholder="Type message..." style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 20px; margin-right: 5px;">
+            <button onclick="sendMessage()" style="background: #667eea; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer;">Send</button>
+        </div>
+    </div>
+    <button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 15px 20px; border-radius: 50px; cursor: pointer; font-size: 16px; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);">💬 Chat</button>
+
+    <script>
+        let ws;
+        
+        function connectWebSocket() {
+            ws = new WebSocket('ws://localhost:8080');
+            ws.onmessage = (event) => {
+                const messagesDiv = document.getElementById('messages');
+                const msgDiv = document.createElement('div');
+                msgDiv.textContent = event.data;
+                msgDiv.style.cssText = 'background: #f0f0f0; padding: 8px; margin: 5px 0; border-radius: 10px;';
+                messagesDiv.appendChild(msgDiv);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            };
+        }
+        
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
+            if (chatBox.style.display === 'flex' && !ws) connectWebSocket();
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            if (input.value.trim() && ws) {
+                ws.send(input.value);
+                input.value = '';
+            }
+        }
+        
+        document.getElementById('messageInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function nextQuestion(questionNum) {
+            const currentQuestion = document.querySelector('.question-card:not(.hidden)');
+            currentQuestion.classList.add('hidden');
+            document.getElementById('question' + questionNum).classList.remove('hidden');
+        }
+
+        function moveButton(button) {
+            const container = button.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - button.offsetWidth;
+            const maxY = containerRect.height - button.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+        }
+
+        function showFinalPage() {
+            const currentQuestion = document.querySelector('.question-card:not(.hidden)');
+            currentQuestion.classList.add('hidden');
+            document.getElementById('finalPage').classList.remove('hidden');
+            
+            const audio = document.getElementById('backgroundMusic');
+            audio.play().catch(e => {
+                console.log('Audio autoplay prevented. User interaction needed.');
+            });
+        }
+
+        // Initialize music and no button positions
+        window.onload = function() {
+            const noButtons = document.querySelectorAll('.no-btn');
+            noButtons.forEach(btn => {
+                btn.style.position = 'absolute';
+            });
+            
+            // Start music immediately
+            const audio = document.getElementById('backgroundMusic');
+            audio.play().catch(e => {
+                console.log('Audio autoplay prevented. Click anywhere to start music.');
+            });
+        };
+    </script>
+</body>
+</html>
